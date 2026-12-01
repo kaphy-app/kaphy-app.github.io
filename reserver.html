@@ -9,23 +9,23 @@
   <meta name="robots" content="noindex" />
   <title>Prendre rendez-vous</title>
   <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#F8F6F3; color:#191520; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#F7F8FA; color:#0E1424; }
     main { max-width:460px; margin:0 auto; padding:24px 16px 48px; }
     .carte { background:#fff; border-radius:22px; padding:22px; box-shadow:0 8px 24px rgba(42,15,76,.08); }
     h1 { font-size:24px; margin:0 0 6px; } h2 { font-size:16px; margin:22px 0 10px; }
-    p { color:#4D4659; line-height:1.5; margin:0; }
+    p { color:#454B5C; line-height:1.5; margin:0; }
     .chips { display:flex; flex-wrap:wrap; gap:8px; }
-    .chip { border:1.5px solid #ECE7F0; background:#fff; border-radius:14px; padding:10px 14px; font-size:15px; font-weight:600; color:#191520; text-align:center; font-family:inherit; cursor:pointer; }
-    .chip small { display:block; font-weight:400; color:#857D92; font-size:12px; }
+    .chip { border:1.5px solid #E3E8EF; background:#fff; border-radius:14px; padding:10px 14px; font-size:15px; font-weight:600; color:#0E1424; text-align:center; font-family:inherit; cursor:pointer; }
+    .chip small { display:block; font-weight:400; color:#7B8294; font-size:12px; }
     .chip.co { display:inline-flex; align-items:center; gap:8px; }
-    .chip .ini { width:26px; height:26px; border-radius:13px; background:#F3ECDD; color:#7A5C24; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
-    .chip.on .ini { background:#C6A15B; color:#1A1426; }
-    .chip.creux { border-color:#C6A15B; } .chip.creux small { color:#7A5C24; font-weight:700; }
-    .aide { color:#857D92; font-size:13px; margin:-4px 0 10px; }
-    .chip.on { background:#1A1426; color:#C6A15B; border-color:#1A1426; } .chip.on small { color:#E0CFFF; }
+    .chip .ini { width:26px; height:26px; border-radius:13px; background:#F3ECDD; color:#24508F; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; }
+    .chip.on .ini { background:#C6A15B; color:#0B1220; }
+    .chip.creux { border-color:#C6A15B; } .chip.creux small { color:#24508F; font-weight:700; }
+    .aide { color:#7B8294; font-size:13px; margin:-4px 0 10px; }
+    .chip.on { background:#0B1220; color:#C6A15B; border-color:#0B1220; } .chip.on small { color:#E0CFFF; }
     .chip:disabled { opacity:.35; cursor:default; }
-    textarea { width:100%; box-sizing:border-box; border:1px solid #ECE7F0; border-radius:14px; padding:12px; font-size:16px; min-height:70px; font-family:inherit; }
-    .go { display:block; width:100%; box-sizing:border-box; text-align:center; text-decoration:none; margin-top:18px; background:#1A1426; color:#C6A15B; border:none; border-radius:14px; padding:16px; font-size:17px; font-weight:700; cursor:pointer; }
+    textarea { width:100%; box-sizing:border-box; border:1px solid #E3E8EF; border-radius:14px; padding:12px; font-size:16px; min-height:70px; font-family:inherit; }
+    .go { display:block; width:100%; box-sizing:border-box; text-align:center; text-decoration:none; margin-top:18px; background:#0B1220; color:#C6A15B; border:none; border-radius:14px; padding:16px; font-size:17px; font-weight:700; cursor:pointer; }
     .go:disabled { opacity:.35; cursor:default; }
     .info { background:#F7F0E1; color:#8A5A00; border-radius:14px; padding:12px 14px; margin-top:10px; }
     .ok { color:#2E8B65; } .err { color:#D64545; font-weight:600; }
@@ -137,7 +137,7 @@
           html += '<p class="err">Aucun créneau libre ce jour-là.</p>';
           html += etat.attente === etat.jour
             ? '<div class="info">✅ C’est noté ! Si une place se libère le ' + esc(jourLisible(etat.jour)) + ', tu seras prévenu (active les rappels sur ta carte pour recevoir une notification).</div>'
-            : '<button class="go" id="attente" style="background:#fff;color:#1A1426;border:1px solid #ECE7F0">🔔 Préviens-moi si une place se libère</button>';
+            : '<button class="go" id="attente" style="background:#fff;color:#0B1220;border:1px solid #E3E8EF">🔔 Préviens-moi si une place se libère</button>';
         } else {
           mode = 'direct';
           const avecRemise = d.creneaux.some((c) => remise(etat.jour, c) > 0);
@@ -162,7 +162,7 @@
     const prix = presta && presta.prix != null && mode === 'direct' && etat.creneau != null ? ' · ' + prixTexte(Number(presta.prix) * (100 - r) / 100) + (r ? ' (-' + r + ' %)' : '') : '';
     const libelle = mode === 'demande' ? 'Envoyer ma demande' : (etat.creneau != null ? 'Confirmer : ' + jourLisible(etat.jour) + ' à ' + heure(etat.creneau) + prix : 'Confirmer mon rendez-vous');
     html += '<button class="go" id="go"' + (peutConfirmer ? '' : ' disabled') + '>' + esc(libelle) + '</button><p id="msg"></p>';
-    html += '<a class="go" style="background:#fff;color:#191520;border:1px solid #ECE7F0" href="/index.html?j=' + jeton + '">Retour à ma carte</a>';
+    html += '<a class="go" style="background:#fff;color:#0E1424;border:1px solid #E3E8EF" href="/index.html?j=' + jeton + '">Retour à ma carte</a>';
     app.innerHTML = html;
 
     app.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { etat.presta = b.getAttribute('data-p'); chargerCreneaux(); }; });
@@ -201,7 +201,7 @@
               'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Rendez-vous coiffure dans 2 h', 'END:VALARM',
               'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Rendez-vous coiffure demain', 'END:VALARM',
               'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-            ics = '<a class="go" style="background:#fff;color:#1A1426;border:1px solid #ECE7F0" download="rendez-vous.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(txt) + '">🔔 Ajouter à mon agenda (rappel la veille et 2 h avant)</a>';
+            ics = '<a class="go" style="background:#fff;color:#0B1220;border:1px solid #E3E8EF" download="rendez-vous.ics" href="data:text/calendar;charset=utf-8,' + encodeURIComponent(txt) + '">🔔 Ajouter à mon agenda (rappel la veille et 2 h avant)</a>';
           }
           app.innerHTML = '<h1 class="ok">Réservation envoyée ✅</h1><p><b>' + esc(r.prestation) + '</b><br>' + esc(jourLisible(etat.jour)) + ' à ' + esc(heure(etat.creneau)) +
             (r.coiffeur ? '<br>avec ' + esc(r.coiffeur) : '') + '</p><p style="margin-top:12px">Le créneau est bloqué pour toi. Ton coiffeur va le confirmer : tu verras « Confirmé ✓ » sur ta carte.</p>' +

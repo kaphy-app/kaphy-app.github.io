@@ -7,18 +7,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Salon de coiffure</title>
   <style>
-    :root { --noir:#0F0D12; --or:#C6A15B; --or-clair:#F3ECDD; --bronze:#7A5C24; --fond:#F7F4EF; --texte:#191520; --gris:#857D92; }
+    :root { --noir:#0B1220; --or:#C6A15B; --or-clair:#F3ECDD; --bronze:#24508F; --fond:#F6F7FA; --texte:#0E1424; --gris:#7B8294; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--fond); color:var(--texte); }
     main { max-width:560px; margin:0 auto; padding:0 0 60px; }
-    .hero { position:relative; min-height:300px; background:linear-gradient(135deg,#0F0D12,#2C2230); color:#F7F4EF; padding:36px 22px 28px; overflow:hidden; border-radius:0 0 30px 30px; }
+    .hero { position:relative; min-height:300px; background:linear-gradient(135deg,#0B1220,#1A2A4C); color:#F6F7FA; padding:36px 22px 28px; overflow:hidden; border-radius:0 0 30px 30px; }
     .hero.photo { background-size:cover; background-position:center; }
     .hero.photo::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,13,18,.25),rgba(15,13,18,.88)); }
     .hero > * { position:relative; }
     .logo { width:64px; height:64px; border-radius:18px; object-fit:cover; border:2px solid rgba(198,161,91,.6); margin-bottom:14px; background:#fff; }
     h1 { font-family:'Playfair Display','Didot','Bodoni 72',Georgia,serif; font-size:34px; margin:0; letter-spacing:.3px; }
     .filet { width:46px; height:3px; background:var(--or); border-radius:2px; margin:12px 0; }
-    .desc { color:#D9D2C6; line-height:1.55; margin:0; white-space:pre-line; }
+    .desc { color:#C9D3E3; line-height:1.55; margin:0; white-space:pre-line; }
     .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
     .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; border:none; cursor:pointer; font:inherit; font-weight:700; font-size:15px; padding:13px 18px; border-radius:14px; }
     .btn.or { background:var(--or); color:var(--noir); }
@@ -27,23 +27,23 @@
     section { margin:22px 16px 0; background:#fff; border-radius:22px; padding:20px; box-shadow:0 6px 20px rgba(15,13,18,.06); }
     h2 { font-family:'Playfair Display','Didot','Bodoni 72',Georgia,serif; font-size:22px; margin:0 0 14px; display:flex; align-items:center; gap:10px; }
     h2::before { content:''; width:4px; height:20px; border-radius:2px; background:linear-gradient(var(--or),var(--bronze)); }
-    .presta { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #F0ECE5; gap:12px; }
+    .presta { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #EEF1F5; gap:12px; }
     .presta:last-child { border-bottom:none; }
     .presta b { display:block; } .presta small { color:var(--gris); }
     .prix { font-weight:800; color:var(--bronze); white-space:nowrap; }
     .galerie { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
     .galerie img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; cursor:zoom-in; background:#eee; }
-    .horaire { display:flex; justify-content:space-between; padding:7px 0; color:#4D4659; }
+    .horaire { display:flex; justify-content:space-between; padding:7px 0; color:#454B5C; }
     .horaire.auj { font-weight:800; color:var(--texte); }
     .ferme { color:#C23B55; }
     .equipe { display:flex; gap:10px; flex-wrap:wrap; }
     .membre { display:flex; align-items:center; gap:8px; background:var(--or-clair); color:var(--bronze); padding:8px 12px; border-radius:14px; font-weight:700; }
     .membre i { font-style:normal; width:26px; height:26px; border-radius:13px; background:var(--noir); color:var(--or); display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
     label { display:block; font-size:13px; color:var(--gris); margin:12px 0 4px; }
-    input, select, textarea { width:100%; border:1.5px solid #ECE7F0; border-radius:14px; padding:12px; font:inherit; font-size:16px; background:#fff; color:var(--texte); }
+    input, select, textarea { width:100%; border:1.5px solid #E3E8EF; border-radius:14px; padding:12px; font:inherit; font-size:16px; background:#fff; color:var(--texte); }
     input:focus, select:focus, textarea:focus { outline:none; border-color:var(--or); }
     .chips { display:flex; flex-wrap:wrap; gap:8px; }
-    .chip { border:1.5px solid #ECE7F0; background:#fff; border-radius:14px; padding:9px 13px; font:inherit; font-weight:600; cursor:pointer; }
+    .chip { border:1.5px solid #E3E8EF; background:#fff; border-radius:14px; padding:9px 13px; font:inherit; font-weight:600; cursor:pointer; }
     .chip.on { background:var(--noir); color:var(--or); border-color:var(--noir); }
     .err { color:#C23B55; font-weight:600; margin-top:10px; } .ok { color:#2E8B65; }
     .zoom { position:fixed; inset:0; background:rgba(15,13,18,.92); display:flex; align-items:center; justify-content:center; padding:20px; z-index:9; }
@@ -119,7 +119,7 @@
       jours += '<option value="' + cle + '"' + (form.jour === cle ? ' selected' : '') + '>' + (k === 0 ? 'Aujourd’hui' : k === 1 ? 'Demain' : JOURS[(d.getDay() + 6) % 7] + ' ' + d.getDate() + '/' + String(d.getMonth() + 1).padStart(2, '0')) + '</option>';
     }
     h += '<section id="rdv"><h2>Demander un rendez-vous</h2>' +
-      '<p style="color:#4D4659;margin:0 0 6px">Déjà client ? Utilise le lien de ta carte de fidélité pour réserver un créneau précis.</p>' +
+      '<p style="color:#454B5C;margin:0 0 6px">Déjà client ? Utilise le lien de ta carte de fidélité pour réserver un créneau précis.</p>' +
       '<label for="prenom">Ton prénom</label><input id="prenom" maxlength="40" autocomplete="given-name" />' +
       '<label for="tel">Ton téléphone</label><input id="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" />' +
       (s.prestations.length ? '<label for="presta">Prestation</label><select id="presta"><option value="">Je ne sais pas encore</option>' + s.prestations.map((p) => '<option value="' + esc(p.id) + '">' + esc(p.nom) + ' · ' + prixTexte(p.prix) + '</option>').join('') + '</select>' : '') +
@@ -128,7 +128,7 @@
         '<button type="button" class="chip' + (form.moment === m[0] ? ' on' : '') + '" data-m="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>' +
       '<label for="mot">Un mot (facultatif)</label><textarea id="mot" maxlength="300" rows="2"></textarea>' +
       '<button class="btn noir" id="envoyer" style="margin-top:16px">Envoyer ma demande</button><p id="msg"></p>' +
-      '<p style="color:#857D92;font-size:12px;margin-top:10px">Ton prénom et ton numéro servent uniquement au salon pour te recontacter.</p></section>';
+      '<p style="color:#7B8294;font-size:12px;margin-top:10px">Ton prénom et ton numéro servent uniquement au salon pour te recontacter.</p></section>';
     if (urlSure(s.lien_avis)) h += '<section style="text-align:center"><h2 style="justify-content:center">Vous êtes venus ?</h2><a class="btn noir" target="_blank" rel="noopener noreferrer" href="' + esc(urlSure(s.lien_avis)) + '">⭐ Laisser un avis Google</a></section>';
     h += '<footer>Site propulsé par KAPHY · <a href="/confidentialite.html">Confidentialité</a></footer>';
     app.innerHTML = h;
