@@ -57,6 +57,7 @@
       .acompte { background:#F7F0E1; color:#7A5C24; border-radius:12px; padding:10px 12px; margin-top:8px; font-size:14px; line-height:1.45; }
     .acompte.ok { background:#E6F4EC; color:#2E8B65; }
     .acompte .petitbouton.or { display:block; text-align:center; margin-top:8px; background:#1A1426; color:#C6A15B; border:none; }
+      .parrain { background:linear-gradient(135deg,#F3ECDD,#fff); border:1px solid #E8D9B8; }
   </style>
   <script src="/config.js"></script>
 </head>
@@ -97,12 +98,16 @@
   }
 
   const prixTexte = (p) => (Math.round(Number(p) * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' €';
-  let derniere = null, mesRdv = [], aNoter = null, noteChoisie = 0, avisEnvoye = null;
+  let derniere = null, mesRdv = [], aNoter = null, noteChoisie = 0, avisEnvoye = null, parrainage = null;
   function signature(c) { return c ? [c.tampons, c.points, c.visites].join('|') : ''; }
   function chargerRdv() {
     // + la dernière visite à noter (avis privé pour le salon)
-    rpc('avis_a_donner', { p_jeton: jeton }).then((a) => { aNoter = a && a.rdv ? a : null; }).catch(() => {});
-    return rpc('mes_rdv', { p_jeton: jeton }).then((l) => { mesRdv = Array.isArray(l) ? l : []; }).catch(() => { mesRdv = []; });
+    // tout arrive ensemble, avant d'afficher la carte (une erreur sur l'un ne bloque pas les autres)
+    return Promise.all([
+      rpc('avis_a_donner', { p_jeton: jeton }).then((a) => { aNoter = a && a.rdv ? a : null; }).catch(() => {}),
+      rpc('mon_parrainage', { p_jeton: jeton }).then((p) => { parrainage = p && p.code ? p : null; }).catch(() => {}),
+      rpc('mes_rdv', { p_jeton: jeton }).then((l) => { mesRdv = Array.isArray(l) ? l : []; }).catch(() => { mesRdv = []; }),
+    ]);
   }
   // La carte se met à jour toute seule (toutes les 8 secondes quand elle est ouverte)
   function surveiller() {
@@ -229,6 +234,19 @@
     return t ? '<div class="bloc"><h2>🔔 Rappels de rendez-vous</h2>' + t + '</div>' : '';
   }
 
+  // Parraine une amie : lien personnel ; les deux gagnent le bonus à la 1re visite payée de l'amie
+  function lienParrainage() { return location.origin + '/parrainage.html?c=' + parrainage.code; }
+  function blocParrainage(salon) {
+    if (!parrainage) return '';
+    const gain = parrainage.mode === 'tampons' ? '1 tampon' : parrainage.bonus + ' points';
+    return '<div class="bloc parrain"><h2>🤝 Parraine une amie</h2>' +
+      '<p class="petit">Partage ton lien : à sa 1re visite chez ' + esc(salon) + ', <b>vous gagnez toutes les deux ' + esc(gain) + '</b>.</p>' +
+      '<button class="bouton" id="parrainer">Partager mon lien</button>' +
+      '<a class="bouton clair" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encodeURIComponent('Je te recommande ' + salon + ' ! Prends rendez-vous avec mon lien, on gagne toutes les deux ' + gain + ' : ' + lienParrainage()) + '">Envoyer par WhatsApp</a>' +
+      (parrainage.filleuls ? '<p class="petit" style="margin-top:10px">' + parrainage.filleuls + ' amie(s) parrainée(s)' + (parrainage.filleuls_venus ? ' · ' + parrainage.filleuls_venus + ' déjà venue(s) ✓' : '') + '</p>' : '') +
+      '<p id="parrain-msg" class="petit"></p></div>';
+  }
+
   function blocAvis() {
     if (avisEnvoye) {
       return '<div class="bloc avis"><h2>Merci pour ton avis 💛</h2><p class="petit">Ton coiffeur le lit avec attention.</p>' +
@@ -293,6 +311,7 @@
     html += blocRdv();
     html += '<div class="bloc"><a class="bouton" href="/reserver.html?j=' + jeton + '">📅 Prendre rendez-vous</a></div>';
     html += blocRappels();
+    html += blocParrainage(c.salon);
     const android = /android/i.test(navigator.userAgent);
     if (ios && C.APPLE_WALLET_ACTIF) {
       html += '<div class="bloc"><a class="bouton wallet" href="' + C.SUPABASE_URL + '/functions/v1/apple-pass/pass/' + jeton + '"> Ajouter à Apple Wallet</a>' +
@@ -335,6 +354,14 @@
       rpc('laisser_avis', { p_jeton: jeton, p_rdv: aNoter.rdv, p_note: noteChoisie, p_commentaire: texte })
         .then((r) => { avisEnvoye = r || { ok: true }; aNoter = null; afficher(derniere); })
         .catch((e) => { envoyerAvis.disabled = false; envoyerAvis.textContent = 'Envoyer'; const m = document.getElementById('avis-msg'); if (m) m.textContent = e.message; });
+    };
+
+    const bp = document.getElementById('parrainer');
+    if (bp) bp.onclick = () => {
+      const texte = 'Je te recommande ' + derniere.salon + ' ! Prends rendez-vous avec mon lien :';
+      const m = document.getElementById('parrain-msg');
+      if (navigator.share) navigator.share({ title: derniere.salon, text: texte, url: lienParrainage() }).catch(() => {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(texte + ' ' + lienParrainage()).then(() => { if (m) m.textContent = 'Lien copié ✓ Colle-le dans un message.'; });
     };
 
     const br = document.getElementById('rappels');

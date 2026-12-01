@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitation · Salon de coiffure</title>
+  <style>
+    :root { --noir:#0F0D12; --or:#C6A15B; --or-clair:#F3ECDD; --bronze:#7A5C24; --fond:#F7F4EF; --texte:#191520; --gris:#857D92; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--fond); color:var(--texte); }
+    main { max-width:560px; margin:0 auto; padding:0 0 60px; }
+    .hero { position:relative; min-height:300px; background:linear-gradient(135deg,#0F0D12,#2C2230); color:#F7F4EF; padding:36px 22px 28px; overflow:hidden; border-radius:0 0 30px 30px; }
+    .hero.photo { background-size:cover; background-position:center; }
+    .hero.photo::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(15,13,18,.25),rgba(15,13,18,.88)); }
+    .hero > * { position:relative; }
+    .logo { width:64px; height:64px; border-radius:18px; object-fit:cover; border:2px solid rgba(198,161,91,.6); margin-bottom:14px; background:#fff; }
+    h1 { font-family:'Playfair Display','Didot','Bodoni 72',Georgia,serif; font-size:34px; margin:0; letter-spacing:.3px; }
+    .filet { width:46px; height:3px; background:var(--or); border-radius:2px; margin:12px 0; }
+    .desc { color:#D9D2C6; line-height:1.55; margin:0; white-space:pre-line; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; border:none; cursor:pointer; font:inherit; font-weight:700; font-size:15px; padding:13px 18px; border-radius:14px; }
+    .btn.or { background:var(--or); color:var(--noir); }
+    .btn.clair { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.25); }
+    .btn.noir { background:var(--noir); color:#F3E3BF; width:100%; justify-content:center; padding:16px; font-size:16px; }
+    section { margin:22px 16px 0; background:#fff; border-radius:22px; padding:20px; box-shadow:0 6px 20px rgba(15,13,18,.06); }
+    h2 { font-family:'Playfair Display','Didot','Bodoni 72',Georgia,serif; font-size:22px; margin:0 0 14px; display:flex; align-items:center; gap:10px; }
+    h2::before { content:''; width:4px; height:20px; border-radius:2px; background:linear-gradient(var(--or),var(--bronze)); }
+    .presta { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #F0ECE5; gap:12px; }
+    .presta:last-child { border-bottom:none; }
+    .presta b { display:block; } .presta small { color:var(--gris); }
+    .prix { font-weight:800; color:var(--bronze); white-space:nowrap; }
+    .galerie { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .galerie img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; cursor:zoom-in; background:#eee; }
+    .horaire { display:flex; justify-content:space-between; padding:7px 0; color:#4D4659; }
+    .horaire.auj { font-weight:800; color:var(--texte); }
+    .ferme { color:#C23B55; }
+    .equipe { display:flex; gap:10px; flex-wrap:wrap; }
+    .membre { display:flex; align-items:center; gap:8px; background:var(--or-clair); color:var(--bronze); padding:8px 12px; border-radius:14px; font-weight:700; }
+    .membre i { font-style:normal; width:26px; height:26px; border-radius:13px; background:var(--noir); color:var(--or); display:inline-flex; align-items:center; justify-content:center; font-size:13px; }
+    label { display:block; font-size:13px; color:var(--gris); margin:12px 0 4px; }
+    input, select, textarea { width:100%; border:1.5px solid #ECE7F0; border-radius:14px; padding:12px; font:inherit; font-size:16px; background:#fff; color:var(--texte); }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--or); }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; }
+    .chip { border:1.5px solid #ECE7F0; background:#fff; border-radius:14px; padding:9px 13px; font:inherit; font-weight:600; cursor:pointer; }
+    .chip.on { background:var(--noir); color:var(--or); border-color:var(--noir); }
+    .err { color:#C23B55; font-weight:600; margin-top:10px; } .ok { color:#2E8B65; }
+    .zoom { position:fixed; inset:0; background:rgba(15,13,18,.92); display:flex; align-items:center; justify-content:center; padding:20px; z-index:9; }
+    .zoom img { max-width:100%; max-height:85vh; border-radius:16px; }
+    .zoom p { position:absolute; bottom:24px; left:0; right:0; text-align:center; color:#F3E3BF; }
+    footer { text-align:center; color:var(--gris); font-size:12px; margin-top:28px; }
+    footer a { color:var(--gris); }
+    .vide { padding:60px 24px; text-align:center; }
+    .cadeau { display:inline-flex; align-items:center; gap:8px; background:rgba(198,161,91,.18); color:#F3E3BF; border:1px solid rgba(198,161,91,.5); border-radius:999px; padding:8px 14px; font-weight:700; margin-top:14px; }
+  </style>
+  <script src="/config.js"></script>
+</head>
+<body>
+<main id="app"><p class="vide">Chargement…</p></main>
+<script>
+(function () {
+  const C = window.KAPHY || {};
+  const app = document.getElementById('app');
+  const code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-F0-9]/g, '').slice(0, 8);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const JOURS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+  const prixTexte = (p) => (Math.round(Number(p) * 100) / 100).toFixed(2).replace('.', ',').replace(',00', '') + ' €';
+  const form = { moment: 'peu_importe' };
+
+  function rpc(nom, args) {
+    return fetch(C.SUPABASE_URL + '/rest/v1/rpc/' + nom, {
+      method: 'POST', headers: { apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args),
+    }).then(async (r) => { const d = await r.json().catch(() => null); if (!r.ok) throw new Error((d && d.message) || 'Erreur ' + r.status); return d; });
+  }
+
+  function afficher(i) {
+    document.title = 'Invitation · ' + i.salon;
+    const gain = i.mode === 'tampons' ? '1 tampon fidélité' : i.bonus + ' points fidélité';
+    const hor = i.horaires || {};
+    let jours = '';
+    for (let k = 1; k < 22; k++) {
+      const d = new Date(); d.setDate(d.getDate() + k);
+      if (Object.keys(hor).length && !hor[String(d.getDay() === 0 ? 7 : d.getDay())]) continue;
+      const cle = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      jours += '<option value="' + cle + '">' + (k === 1 ? 'Demain' : JOURS[(d.getDay() + 6) % 7] + ' ' + d.getDate() + '/' + String(d.getMonth() + 1).padStart(2, '0')) + '</option>';
+    }
+    app.innerHTML =
+      '<div class="hero"><h1>' + esc(i.parrain) + ' t’invite chez ' + esc(i.salon) + '</h1><div class="filet"></div>' +
+      '<p class="desc">' + esc(i.parrain) + ' adore son coiffeur et pense qu’il va te plaire.</p>' +
+      '<div class="cadeau">🎁 À ta 1re visite : ' + esc(gain) + ' pour toi, et pour ' + esc(i.parrain) + '</div></div>' +
+      '<section id="rdv"><h2>Demander mon rendez-vous</h2>' +
+      '<label for="prenom">Ton prénom</label><input id="prenom" maxlength="40" autocomplete="given-name" />' +
+      '<label for="tel">Ton téléphone</label><input id="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" />' +
+      (i.prestations.length ? '<label for="presta">Prestation</label><select id="presta"><option value="">Je ne sais pas encore</option>' + i.prestations.map((p) => '<option value="' + esc(p.id) + '">' + esc(p.nom) + ' · ' + prixTexte(p.prix) + '</option>').join('') + '</select>' : '') +
+      '<label for="jour">Quel jour ?</label><select id="jour">' + jours + '</select>' +
+      '<label>Quel moment ?</label><div class="chips">' + [['matin','Matin'],['apres_midi','Après-midi'],['soir','Fin de journée'],['peu_importe','Peu importe']].map((m) =>
+        '<button type="button" class="chip' + (form.moment === m[0] ? ' on' : '') + '" data-m="' + m[0] + '">' + m[1] + '</button>').join('') + '</div>' +
+      '<label for="mot">Un mot (facultatif)</label><textarea id="mot" maxlength="300" rows="2"></textarea>' +
+      '<button class="btn noir" id="envoyer" style="margin-top:16px">Envoyer ma demande</button><p id="msg"></p>' +
+      '<p style="color:#857D92;font-size:12px;margin-top:10px">Ton prénom et ton numéro servent uniquement au salon pour te recontacter. <a href="/confidentialite.html" style="color:#857D92">Confidentialité</a></p></section>' +
+      '<footer>Propulsé par KAPHY</footer>';
+    app.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { form.moment = b.getAttribute('data-m'); app.querySelectorAll('[data-m]').forEach((x) => x.classList.toggle('on', x === b)); }; });
+    document.getElementById('envoyer').onclick = () => {
+      const msg = document.getElementById('msg');
+      const prenom = document.getElementById('prenom').value.trim();
+      const tel = document.getElementById('tel').value.trim();
+      const chiffres = tel.replace(/\D/g, '');
+      if (prenom.length < 2 || /[0-9<>]/.test(prenom)) { msg.className = 'err'; msg.textContent = 'Indique ton prénom.'; return; }
+      if (chiffres.length < 8 || chiffres.length > 15) { msg.className = 'err'; msg.textContent = 'Numéro de téléphone invalide.'; return; }
+      if (!document.getElementById('jour').value) { msg.className = 'err'; msg.textContent = 'Choisis un jour.'; return; }
+      const b = document.getElementById('envoyer'); b.disabled = true; b.textContent = 'Envoi…';
+      const presta = document.getElementById('presta');
+      rpc('demande_parrainage', { p_code: code, p_prenom: prenom, p_telephone: tel, p_prestation: presta && presta.value ? presta.value : null,
+        p_jour: document.getElementById('jour').value, p_moment: form.moment, p_message: document.getElementById('mot').value })
+        .then((r) => {
+          document.getElementById('rdv').innerHTML = '<h2>Demande envoyée ✅</h2><p class="ok">' + esc(r.salon) + ' te recontacte très vite pour confirmer l’heure.</p>' +
+            (r.nouveau ? '<p style="color:#4D4659">🎁 Ton bonus de bienvenue t’attend à ta 1re visite.</p>' : '<p style="color:#4D4659">Tu es déjà client(e) du salon : ta demande est bien partie (le bonus de parrainage est réservé aux nouveaux clients).</p>');
+        })
+        .catch((e) => { b.disabled = false; b.textContent = 'Envoyer ma demande'; msg.className = 'err'; msg.textContent = e.message; });
+    };
+  }
+
+  if (code.length !== 8) { app.innerHTML = '<p class="vide">Lien d’invitation invalide.</p>'; return; }
+  rpc('infos_parrainage', { p_code: code }).then((i) => {
+    if (!i) { app.innerHTML = '<p class="vide">Cette invitation n’est plus valable.</p>'; return; }
+    afficher(i);
+  }).catch(() => { app.innerHTML = '<p class="vide">Impossible de charger l’invitation. Vérifie ta connexion.</p>'; });
+})();
+</script>
+</body>
+</html>
